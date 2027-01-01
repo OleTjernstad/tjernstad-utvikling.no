@@ -21,6 +21,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <Image
             width={200}
             height={200}
+            // Følger kolonnene i section.project (front-page.css)
+            sizes="(min-width: 1630px) 33vw, (min-width: 1110px) 50vw, (min-width: 901px) 100vw, (min-width: 701px) 50vw, 100vw"
             className="image card-border-radius-top"
             src={`/images/projects/${project.frontmatter.image}`}
             alt={`illustrasjonsbilde av ${project.frontmatter.title}`}

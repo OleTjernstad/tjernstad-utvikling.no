@@ -24,6 +24,8 @@ export function PostCard({ post }: PostCardProps) {
           <Image
             width={200}
             height={200}
+            // Kortet er minst 300px bredt, men vokser med lange titler
+            sizes="(min-width: 701px) 600px, 250px"
             className="image card-border-radius-top"
             src={`/images/posts/${post.frontmatter?.image}`}
             alt={`illustrasjonsbilde av ${post.frontmatter?.title}`}
