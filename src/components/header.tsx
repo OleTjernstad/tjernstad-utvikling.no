@@ -12,6 +12,7 @@ export function Header({ imageName, path }: HeaderProps) {
         <Image
           width={200}
           height={200}
+          sizes="100vw"
           className="image"
           src={`${path}${imageName}`}
           alt=""
