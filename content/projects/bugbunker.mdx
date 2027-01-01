@@ -1,0 +1,49 @@
+---
+title: BugBunker
+order: 5
+image: bugbunker.webp
+lang: [ TypeScript, Postgres SQL ]
+---
+
+{/* UTKAST: punktene er stikkord, skriv dem om til egen tekst. Kommentarer som denne vises ikke på siden. */}
+
+Min egen tjeneste som samler feil fra appene mine, slik at jeg oppdager dem før brukerne må si fra.
+
+![Feillisten i BugBunker med antall hendelser og berørte brukere for hver feil](/images/projects/bugbunker-feilliste.webp "Feillisten for en app (testdata)")
+
+### Fakta
+
+- **Plattform:** nettside og API, driftet på egen server
+- **Laget for:** meg selv og mine egne apper
+- **Min rolle:** alt
+- **Bygget med:** Hono, Drizzle og Better Auth, i tillegg til teknologiene i listen
+
+### Hvorfor lage en egen
+
+{/* Det finnes ferdige tjenester, for eksempel Sentry. Hvorfor bygge selv? Pris, kontroll, personvern, eller bare fordi det er gøy? */}
+
+### Hva den kan
+
+- Samler like feil, så hundre like krasj blir én sak
+- Viser hvor i kildekoden feilen oppsto
+- Viser hvor mange som er berørt, og utviklingen de siste 30 dagene
+- Varsler på Slack når en ny feil dukker opp
+- Åpner en løst feil igjen hvis den kommer tilbake
+- Lar en kodeagent lese feilene og foreslå rettelser
+
+![En enkelt feil i BugBunker med graf for de siste 30 dagene, stack og informasjon om enheten](/images/projects/bugbunker-feil.webp "En enkelt feil med utvikling og detaljer (testdata)")
+
+### En utfordring jeg løste
+
+{/* Forslag:
+- Hvordan avgjør man at to feil egentlig er den samme?
+- Hvordan teller man berørte brukere uten å vite hvem de er?
+- Hva skjer når telefonen er uten nett når appen krasjer? */}
+
+### Hva jeg har lært
+
+{/* Har BugBunker funnet en feil du ellers ikke hadde oppdaget? Det er en fin historie. */}
+
+### Veien videre
+
+{/* Skal andre kunne bruke den, eller forblir den din egen? */}
