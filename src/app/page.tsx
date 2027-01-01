@@ -1,11 +1,16 @@
 import "@/styles/front-page.css";
+import "@/styles/hero.css";
 
-import { Header } from "@/components/header";
-import Image from "next/image";
+import { Hero } from "@/components/hero";
+import type { Metadata } from "next";
 import { PostCard } from "@/components/post-card";
 import { ProjectCard } from "@/components/project-card";
 import { getAllPosts } from "@/utils/mdx";
 import { getAllProjects } from "@/utils/project-mdx";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 async function getProjects() {
   const projects = getAllProjects();
@@ -24,28 +29,19 @@ export default async function Home() {
 
   return (
     <>
-      <Header />
+      <Hero />
       <main className="main-layout">
         <div></div>
         <div>
           {/* me */}
           <section>
             <div className="section-me tear">
-              <div className="image-wrapper">
-                <Image
-                  className="image"
-                  src="/images/me.webp"
-                  width="500"
-                  height="500"
-                  alt="Min datter og meg"
-                />
-              </div>
               <article className="me">
-                <p className="greet">Hei !!</p>
+                <h2 className="greet">Om meg</h2>
                 <p>
-                  Jeg heter Ole Tjernstad, innehaver av Tjernstad Utvikling og
-                  selvlært hobby utvikler. I tillegg til egen lesing har jeg
-                  fullført og bestått et javascript kurs ved{" "}
+                  Jeg er innehaver av Tjernstad Utvikling og selvlært hobby
+                  utvikler. I tillegg til egen lesing har jeg fullført og
+                  bestått et javascript kurs ved{" "}
                   <a
                     href="https://teamtreehouse.com/techdegree/full-stack-javascript"
                     rel="nofollow"
@@ -56,24 +52,19 @@ export default async function Home() {
                   .
                 </p>
                 <p>
-                  Videre her vil jeg vise frem noen av prosjektene jeg har
-                  jobbet med.
-                </p>
-                <p>
                   Til vanlig er jeg elsikkerhetsingeniør med fagbrev som
                   elektriker utvidet med fagskoleingeniør elektro.
                 </p>
                 <p>
                   Og viktigst, jeg er også pappa til ei nydelig jente, bare se
-                  selv!!
+                  bildet øverst!!
                 </p>
-                <p className="text-white">Tester auto deploy to coolify</p>
               </article>
             </div>
           </section>
 
           {/* projects */}
-          <section className="project">
+          <section className="project" id="prosjekter">
             <h2 className="title">Prosjekter</h2>
             <div className="post-wrapper">
               {projects
@@ -84,7 +75,7 @@ export default async function Home() {
             </div>
           </section>
           {/* posts */}
-          <section className="post">
+          <section className="post" id="innlegg">
             <h2 className="title">Innlegg</h2>
             <div className="post-wrapper">
               <div className="blank-post"></div>

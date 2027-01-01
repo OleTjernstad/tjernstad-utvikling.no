@@ -1,0 +1,109 @@
+@layer layout {
+  /* Heroen bestemmer høyden selv, i motsetning til den faste headeren */
+  .body-layout:has(.hero) {
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    margin-bottom: 0;
+    padding: 3rem 1.5rem 4rem;
+    color: var(--white);
+    background: var(--teal-8);
+
+    .hero-inner {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+      max-width: 1112px;
+      margin-inline: auto;
+    }
+
+    .hero-brand {
+      padding-bottom: 0.5rem;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin-block: 0 1rem;
+      line-height: 1.05;
+    }
+
+    .hero-lead {
+      max-width: 34rem;
+      padding-bottom: 2rem;
+      font-size: var(--font-size-md);
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      align-items: center;
+    }
+
+    .hero-button {
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--brad);
+      color: var(--black-9);
+      background: var(--yellow);
+      font-weight: 600;
+
+      &:hover {
+        background: var(--yellow-2);
+      }
+    }
+
+    .hero-link {
+      padding-block: 0.8rem;
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 3px;
+    }
+
+    .hero-photo {
+      width: min(100%, 220px);
+      height: auto;
+      border: 6px solid var(--white);
+      box-shadow: 12px 12px 0 var(--yellow);
+    }
+
+    @media (width > 700px) {
+      padding-block: 4.5rem 5.5rem;
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4rem;
+      }
+
+      .hero-photo {
+        width: clamp(220px, 26vw, 320px);
+      }
+    }
+  }
+
+  /* Revet papirkant mot innholdet, samme som i .tear */
+  .hero::after {
+    top: auto;
+    bottom: -1px;
+    left: 0;
+    height: 14px;
+    background: var(--bg);
+    -webkit-mask: url(/images/tear.svg) 0 0 / 300px 14px;
+    mask: url(/images/tear.svg) 0 0 / 300px 14px;
+    transform: rotate(0.5turn);
+  }
+
+  #prosjekter,
+  #innlegg {
+    scroll-margin-top: 1rem;
+  }
+}
