@@ -2,8 +2,10 @@ import "./globals.css";
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_URL } from "@/utils/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Tjernstad Utvikling",
   description:
     "Informasjon om hvem Tjernstad Utvikling er, og prosjekter etter og under arbeid",

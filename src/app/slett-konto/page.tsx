@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Sletting av konto i Handl | Tjernstad Utvikling",
   description: "Slik ber du om å få kontoen din i Handl slettet.",
+  alternates: { canonical: "/slett-konto" },
 };
 
 export default function DeleteAccount() {
